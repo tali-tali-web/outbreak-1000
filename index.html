@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outbreak 1000</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <strong>OUTBREAK</strong>
+            <small>1000</small>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <button class="nav-link active" data-view="simulation">Simulation</button>
+          <button class="nav-link" data-view="chronicle">Chronicle</button>
+          <button class="nav-link" data-view="population">Population</button>
+        </nav>
+
+        <div class="status">
+          <span class="status-dot"></span>
+          <span>MODEL LIVE</span>
+          <b id="runStatus">000</b>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="left-panel">
+          <div class="panel-heading">
+            <span>STRATEGIC OVERVIEW</span>
+            <button class="icon-button" aria-label="Panel settings">•••</button>
+          </div>
+
+          <div class="time-card">
+            <div>
+              <span>ELAPSED TIME</span>
+              <strong id="dayLabel">DAY 520</strong>
+            </div>
+            <div class="time-dial" id="timeDial"><b>52%</b></div>
+          </div>
+
+          <div class="metric-grid">
+            <article>
+              <span>SURVIVORS</span>
+              <strong id="survivors">184,620</strong>
+              <em class="down">↘ 12.4%</em>
+            </article>
+            <article>
+              <span>INFECTED</span>
+              <strong id="infected">612,490</strong>
+              <em class="up">↗ 38.1%</em>
+            </article>
+            <article>
+              <span>SAFE ZONES</span>
+              <strong id="safeZones">06</strong>
+              <em>ACTIVE</em>
+            </article>
+            <article>
+              <span>ROAD LINKS</span>
+              <strong id="roadLinks">31</strong>
+              <em class="down">↘ 4.2%</em>
+            </article>
+          </div>
+
+          <div class="population-card">
+            <div class="card-title">
+              <span>POPULATION / 24H</span>
+              <small id="populationDelta">-12,884</small>
+            </div>
+            <svg class="chart" viewBox="0 0 360 116" role="img" aria-label="Population trend chart">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d5a35e" stop-opacity=".32"/>
+                  <stop offset="1" stop-color="#d5a35e" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="grid">
+                <line x1="0" y1="20" x2="360" y2="20"/>
+                <line x1="0" y1="58" x2="360" y2="58"/>
+                <line x1="0" y1="96" x2="360" y2="96"/>
+              </g>
+              <path class="chart-fill" d="M0 91 C32 84 44 91 74 75 S120 81 145 64 S184 71 210 48 S260 52 286 38 S326 42 360 27 L360 116 L0 116 Z"/>
+              <path class="chart-line" d="M0 91 C32 84 44 91 74 75 S120 81 145 64 S184 71 210 48 S260 52 286 38 S326 42 360 27"/>
+              <circle cx="360" cy="27" r="4"/>
+            </svg>
+          </div>
+
+          <div class="event-card">
+            <div class="card-title">
+              <span>LAST EVENT</span>
+              <small>DAY <b id="eventDay">520</b></small>
+            </div>
+            <p id="eventText">Bridge 08 sealed. Civilian movement redirected north.</p>
+          </div>
+        </aside>
+
+        <section class="map-panel">
+          <div class="map-toolbar">
+            <div class="segment" role="tablist">
+              <button class="segment-active" data-map="region">Region</button>
+              <button data-map="thermal">Thermal</button>
+              <button data-map="supply">Supply</button>
+            </div>
+            <button class="layers-button">
+              <span class="layers-icon">◫</span> LAYERS
+            </button>
+          </div>
+
+          <div class="map" id="map">
+            <div class="map-grain"></div>
+            <svg class="region-map" viewBox="0 0 760 610" aria-label="Apocalyptic region map">
+              <defs>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path class="river" d="M-20 482 C92 430 128 500 206 444 C272 397 248 312 338 272 C416 237 421 128 520 92 C610 60 678 95 790 30"/>
+              <path class="river-shadow" d="M-20 482 C92 430 128 500 206 444 C272 397 248 312 338 272 C416 237 421 128 520 92 C610 60 678 95 790 30"/>
+              <g class="roads">
+                <path d="M52 164 C170 198 250 230 356 190 S558 108 700 170"/>
+                <path d="M130 560 C200 454 208 326 302 286 S438 250 490 128"/>
+                <path d="M342 610 C372 500 438 434 528 392 S650 310 748 338"/>
+              </g>
+              <g class="districts">
+                <path d="M86 92 L188 54 L248 112 L220 198 L112 210 Z"/>
+                <path d="M188 54 L302 72 L344 158 L248 112 Z"/>
+                <path d="M112 210 L220 198 L260 290 L166 326 L74 286 Z"/>
+                <path d="M260 290 L344 158 L438 218 L408 338 L322 360 Z"/>
+                <path d="M438 218 L548 174 L624 252 L578 352 L408 338 Z"/>
+                <path d="M624 252 L716 210 L740 320 L578 352 Z"/>
+                <path d="M166 326 L260 290 L322 360 L288 464 L180 450 Z"/>
+                <path d="M408 338 L578 352 L548 478 L432 502 L288 464 L322 360 Z"/>
+                <path d="M548 478 L656 410 L726 500 L620 568 L530 546 Z"/>
+              </g>
+              <g class="zone-blocked">
+                <circle cx="315" cy="190" r="82"/>
+                <circle cx="315" cy="190" r="56"/>
+              </g>
+              <g class="infection" id="infectionDots">
+                <circle cx="70" cy="142" r="3"/><circle cx="94" cy="173" r="3"/>
+                <circle cx="126" cy="130" r="3"/><circle cx="152" cy="182" r="3"/>
+                <circle cx="208" cy="155" r="3"/><circle cx="236" cy="212" r="3"/>
+                <circle cx="286" cy="145" r="3"/><circle cx="325" cy="238" r="3"/>
+                <circle cx="365" cy="188" r="3"/><circle cx="390" cy="286" r="3"/>
+                <circle cx="475" cy="230" r="3"/><circle cx="516" cy="310" r="3"/>
+                <circle cx="588" cy="264" r="3"/><circle cx="655" cy="344" r="3"/>
+                <circle cx="246" cy="338" r="3"/><circle cx="198" cy="402" r="3"/>
+                <circle cx="348" cy="436" r="3"/><circle cx="456" cy="390" r="3"/>
+                <circle cx="532" cy="448" r="3"/><circle cx="596" cy="520" r="3"/>
+              </g>
+            </svg>
+
+            <button class="map-marker stadium" data-marker="Stadium Camp" aria-label="Stadium Camp">
+              <span></span><b>STADIUM</b>
+            </button>
+            <button class="map-marker bridge" data-marker="Bridge 08" aria-label="Bridge 08">
+              <span></span><b>BRIDGE 08</b>
+            </button>
+            <button class="map-marker river-site" data-marker="River Outpost" aria-label="River Outpost">
+              <span></span><b>RIVER</b>
+            </button>
+
+            <div class="map-coordinate">43°04'N / 79°06'W</div>
+            <div class="map-scale"><span></span> 5 KM</div>
+          </div>
+        </section>
+
+        <aside class="right-panel">
+          <div class="panel-heading">
+            <span>POPULATION CLASS</span>
+            <button class="icon-button" aria-label="Filter population">≡</button>
+          </div>
+
+          <div class="class-list">
+            <button class="class-row active" data-class="carrier">
+              <span class="class-symbol carrier-symbol"></span>
+              <div><b>CALLERS</b><small>High alert</small></div>
+              <strong>18.2K</strong>
+            </button>
+            <button class="class-row" data-class="brute">
+              <span class="class-symbol brute-symbol"></span>
+              <div><b>BRUTES</b><small>Breaching</small></div>
+              <strong>4.8K</strong>
+            </button>
+            <button class="class-row" data-class="sleeper">
+              <span class="class-symbol sleeper-symbol"></span>
+              <div><b>SLEEPERS</b><small>Dormant</small></div>
+              <strong>36.1K</strong>
+            </button>
+            <button class="class-row" data-class="walker">
+              <span class="class-symbol walker-symbol"></span>
+              <div><b>WALKERS</b><small>Dispersed</small></div>
+              <strong>553K</strong>
+            </button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="survivor-heading">
+            <span>FOLLOWED SURVIVORS</span>
+            <small>07 / 07</small>
+          </div>
+          <div class="survivor-list">
+            <button class="survivor alive" data-person="Officer Vale">
+              <span class="portrait portrait-1"></span>
+              <div><b>MAYA VALE</b><small>Mounted Officer</small></div>
+              <em>SAFE</em>
+            </button>
+            <button class="survivor alive" data-person="Bus Driver">
+              <span class="portrait portrait-2"></span>
+              <div><b>ELI TURNER</b><small>Bus Driver</small></div>
+              <em>SAFE</em>
+            </button>
+            <button class="survivor risk" data-person="Towboat Captain">
+              <span class="portrait portrait-3"></span>
+              <div><b>ROBIN KEENE</b><small>Towboat Captain</small></div>
+              <em>RISK</em>
+            </button>
+            <button class="survivor alive" data-person="Guard Soldier">
+              <span class="portrait portrait-4"></span>
+              <div><b>NOAH REED</b><small>Guard Soldier</small></div>
+              <em>SAFE</em>
+            </button>
+            <button class="survivor lost" data-person="Army Engineer">
+              <span class="portrait portrait-5"></span>
+              <div><b>JUNE PARK</b><small>Army Engineer</small></div>
+              <em>LOST</em>
+            </button>
+          </div>
+
+          <button class="log-button" id="logButton">OPEN FIELD LOG <span>↗</span></button>
+        </aside>
+      </section>
+
+      <footer class="timeline">
+        <button class="play-button" id="playButton" aria-label="Play timeline">
+          <span id="playIcon">▶</span>
+        </button>
+        <div class="timeline-track">
+          <div class="timeline-labels">
+            <span>DAY 001</span>
+            <span>DAY 250</span>
+            <span>DAY 500</span>
+            <span>DAY 750</span>
+            <span>DAY 1000</span>
+          </div>
+          <div class="track-wrap">
+            <div class="track-fill" id="trackFill"></div>
+            <input id="daySlider" type="range" min="1" max="1000" value="520" aria-label="Simulation day" />
+            <button class="chapter chapter-1" style="left:1%" data-day="10" aria-label="Day 10 camp"></button>
+            <button class="chapter chapter-2" style="left:26%" data-day="260" aria-label="Day 260 river"></button>
+            <button class="chapter chapter-3" style="left:51%" data-day="520" aria-label="Day 520 freeze"></button>
+            <button class="chapter chapter-4" style="left:72%" data-day="720" aria-label="Day 720 crossing"></button>
+            <button class="chapter chapter-5" style="left:92%" data-day="920" aria-label="Day 920 gate town"></button>
+          </div>
+        </div>
+        <div class="speed-control">
+          <span>RATE</span>
+          <button id="speedButton">1×</button>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
